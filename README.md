@@ -14,6 +14,33 @@ This allows:
 
 **one asset definition → Unity / Unreal / Web / AI / external tools**
 
+### Install and use from npm
+
+The schemas are published as the npm package [`@wawjs/3d-asset-schema`](https://www.npmjs.com/package/@wawjs/3d-asset-schema). The package ships JSON only (no code): the schema files under `schema/v1/`, the example library, and the docs. The binary sample files in `examples/files/` stay in this repository. Its version is the `schemaVersion` of the newest schema (package `1.0.0` carries asset schema `1.0.0`). The `$id`s and `$ref`s are not changed, so Ajv resolves the files against each other.
+
+```sh
+npm install @wawjs/3d-asset-schema
+```
+
+In Node (ESM) with Ajv 2020-12:
+
+```js
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
+import common from '@wawjs/3d-asset-schema/v1/common.schema.json' with { type: 'json' };
+import asset from '@wawjs/3d-asset-schema/v1/asset.schema.json' with { type: 'json' };
+import library from '@wawjs/3d-asset-schema/v1/asset-library.schema.json' with { type: 'json' };
+
+const ajv = new Ajv2020({ strict: true, strictRequired: false, allErrors: true });
+addFormats(ajv);
+for (const schema of [common, asset]) ajv.addSchema(schema);
+
+const validate = ajv.compile(library);
+if (!validate(document)) console.error(validate.errors);
+```
+
+In a bundler (Vite, webpack, esbuild) the same imports work: JSON modules with the `type: 'json'` import attribute are supported, and nothing needs `require`. The example library is exported too: `@wawjs/3d-asset-schema/examples/props.library.example.json`. Unity and other runtimes keep linking to the files in this repository. See [`AI.md`](AI.md) for coding agents and [`BREAKING.md`](BREAKING.md) for changes that need action.
+
 ### Schema v1
 
 Files live under [`schema/v1/`](schema/v1/), written as JSON Schema (2020-12), the same as `3d-scene-schema`.
