@@ -1,0 +1,71 @@
+{
+	"name": "@wawjs/3d-asset-schema",
+	"version": "1.0.0",
+	"description": "JSON Schema (2020-12) of the engine-independent asset data model (models, materials, textures, sounds) of the IT Kamianets 3D Engine.",
+	"keywords": [
+		"json-schema",
+		"asset",
+		"3d",
+		"3d-itkp",
+		"unity",
+		"threejs",
+		"gltf",
+		"it-kamianets"
+	],
+	"homepage": "https://3d.itkamianets.com/schemas/asset",
+	"bugs": {
+		"url": "https://github.com/IT-Kamianets/3d-asset-schema/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/IT-Kamianets/3d-asset-schema.git"
+	},
+	"license": "MIT",
+	"author": "IT Kamianets",
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./v1/*.schema.json": "./schema/v1/*.schema.json",
+		"./examples/*.json": "./examples/*.json",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"schema",
+		"examples/*.json",
+		"README.md",
+		"AI.md",
+		"BREAKING.md",
+		"LICENSE"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"test": "node scripts/validate-examples.mjs",
+		"format": "prettier --write \"**/*.{mjs,json,yml}\"",
+		"format:check": "prettier --check \"**/*.{mjs,json,yml}\"",
+		"changeset": "changeset",
+		"changeset:version": "changeset version && npm install --package-lock-only",
+		"release": "node scripts/release.mjs",
+		"release:dry-run": "node scripts/release.mjs --dry-run",
+		"release:preview": "pkg-pr-new publish .",
+		"prepare": "husky"
+	},
+	"lint-staged": {
+		"**/*.{mjs,json,yml}": "prettier --write"
+	},
+	"devDependencies": {
+		"@changesets/changelog-github": "2.0.1",
+		"@changesets/cli": "3.2.0",
+		"ajv": "8.20.0",
+		"ajv-formats": "3.0.1",
+		"husky": "9.1.7",
+		"lint-staged": "17.7.0",
+		"pkg-pr-new": "0.0.95",
+		"prettier": "3.10.2"
+	},
+	"rootSchema": "asset-library.schema.json"
+}
